@@ -1,42 +1,42 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-    darkMode: ["class"],
-    content: [
+  darkMode: ["class"],
+  content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-  	extend: {
-  		colors: {
+    extend: {
+      colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-  			card: {
+        card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
-  			},
-  			popover: {
+        },
+        popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
-  			},
-  			primary: {
+        },
+        primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
-  			},
-  			secondary: {
+        },
+        secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
-  			},
-  			muted: {
+        },
+        muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
-  			},
-  			accent: {
+        },
+        accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
-  			},
-  			destructive: {
+        },
+        destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
@@ -51,15 +51,17 @@ const config: Config = {
         },
       },
       fontFamily: {
-        syne: ["Syne", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        syne: ["var(--font-syne)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+        aclonica: ["var(--font-aclonica)", "sans-serif"],
+        prompt: ["var(--font-prompt)", "sans-serif"],
       },
       fontSize: {
         "display-xl": ["clamp(4rem, 15vw, 12rem)", { lineHeight: "0.9", letterSpacing: "-0.04em" }],
         "display-lg": ["clamp(3rem, 10vw, 8rem)", { lineHeight: "0.95", letterSpacing: "-0.03em" }],
         "display-md": ["clamp(2rem, 6vw, 5rem)", { lineHeight: "1", letterSpacing: "-0.02em" }],
-  		},
-  		borderRadius: {
+      },
+      borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",

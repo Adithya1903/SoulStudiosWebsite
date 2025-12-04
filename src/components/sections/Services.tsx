@@ -279,9 +279,8 @@ export default function Services() {
                 {services.map((_, i) => (
                   <div
                     key={i}
-                    className={`h-1 w-8 rounded-full transition-colors duration-300 ${
-                      i === index ? "bg-soul-light" : "bg-soul-muted/30"
-                    }`}
+                    className={`h-1 w-8 rounded-full transition-colors duration-300 ${i === index ? "bg-soul-light" : "bg-soul-muted/30"
+                      }`}
                   />
                 ))}
               </div>

@@ -26,7 +26,7 @@
     --input: 0 0% 12%;
     --ring: 270 100% 70%;
     --radius: 0.5rem;
-    
+
     /* Soul Studios Custom */
     --soul-dark: #050505;
     --soul-light: #F2F2F2;
@@ -40,17 +40,17 @@
   * {
     @apply border-border;
   }
-  
+
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
     @apply bg-[#050505] text-[#F2F2F2] antialiased;
     font-family: 'Syne', sans-serif;
     overflow-x: hidden;
   }
-  
+
   ::selection {
     background: rgba(168, 85, 247, 0.3);
     color: #F2F2F2;
@@ -61,25 +61,25 @@
   .text-balance {
     text-wrap: balance;
   }
-  
+
   .font-mono-tech {
     font-family: 'JetBrains Mono', monospace;
   }
-  
+
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, #F2F2F2 0%, #888888 100%);
   }
-  
+
   .glow {
-    box-shadow: 
+    box-shadow:
       0 0 20px rgba(168, 85, 247, 0.15),
       0 0 40px rgba(168, 85, 247, 0.1),
       0 0 80px rgba(168, 85, 247, 0.05);
   }
-  
+
   .glow-text {
-    text-shadow: 
+    text-shadow:
       0 0 20px rgba(168, 85, 247, 0.5),
       0 0 40px rgba(168, 85, 247, 0.3);
   }
@@ -100,16 +100,47 @@
 
 /* Grain animation */
 @keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -10%); }
-  20% { transform: translate(-15%, 5%); }
-  30% { transform: translate(7%, -25%); }
-  40% { transform: translate(-5%, 25%); }
-  50% { transform: translate(-15%, 10%); }
-  60% { transform: translate(15%, 0%); }
-  70% { transform: translate(0%, 15%); }
-  80% { transform: translate(3%, 35%); }
-  90% { transform: translate(-10%, 10%); }
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-5%, -10%);
+  }
+
+  20% {
+    transform: translate(-15%, 5%);
+  }
+
+  30% {
+    transform: translate(7%, -25%);
+  }
+
+  40% {
+    transform: translate(-5%, 25%);
+  }
+
+  50% {
+    transform: translate(-15%, 10%);
+  }
+
+  60% {
+    transform: translate(15%, 0%);
+  }
+
+  70% {
+    transform: translate(0%, 15%);
+  }
+
+  80% {
+    transform: translate(3%, 35%);
+  }
+
+  90% {
+    transform: translate(-10%, 10%);
+  }
 }
 
 .animate-grain {
@@ -118,18 +149,23 @@
 
 /* Liquid text effect */
 @keyframes liquid {
-  0%, 100% {
+
+  0%,
+  100% {
     filter: blur(0px);
     transform: skewX(0deg);
   }
+
   25% {
     filter: blur(0.5px);
     transform: skewX(-0.5deg);
   }
+
   50% {
     filter: blur(0px);
     transform: skewX(0deg);
   }
+
   75% {
     filter: blur(0.5px);
     transform: skewX(0.5deg);
@@ -159,7 +195,8 @@
 }
 
 /* Smooth scroll with lenis */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
