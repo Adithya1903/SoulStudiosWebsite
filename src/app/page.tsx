@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import InfiniteMarquee from "@/components/InfiniteMarquee";
 import Clients from "@/components/sections/Clients";
 import IPhoneCarousel from "@/components/sections/iPhoneCarousel";
 import Portfolio from "@/components/sections/Portfolio";
@@ -26,6 +27,10 @@ export default function Home() {
   return (
     <main className="relative overflow-hidden">
       <Hero3D />
+      {/* Trust Marquee - Bridge between Hero and Portfolio */}
+      <div className="relative -mt-32 bg-[#050505] py-16">
+        <InfiniteMarquee text="TRUSTED BY VISIONARIES" speed={25} />
+      </div>
       <Clients />
       <IPhoneCarousel />
       <Portfolio />

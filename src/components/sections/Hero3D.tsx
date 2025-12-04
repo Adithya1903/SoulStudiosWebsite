@@ -1,62 +1,12 @@
 "use client";
 
 import { Suspense, useRef, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useGLTF, Environment } from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
+import { Environment } from "@react-three/drei";
 import { motion } from "framer-motion";
-import * as THREE from "three";
+import Model, { setScrollProgress } from "@/components/3d/Model";
 
-// Base scale
-const BASE_SCALE = 15;
-
-// Global scroll progress
-let scrollProgress = 0;
-
-function CameraModel() {
-  const meshRef = useRef<THREE.Group>(null);
-  const { scene } = useGLTF("/models/super_8_camera_canon_310xl.glb");
-
-  useFrame((state) => {
-    if (!meshRef.current) return;
-
-    const offset = scrollProgress;
-    const time = state.clock.getElapsedTime();
-
-    // Rotation: spin the camera 180 degrees as user scrolls
-    const rotationProgress = Math.min(offset * 2, 1);
-    meshRef.current.rotation.y = rotationProgress * Math.PI;
-    meshRef.current.rotation.x = Math.sin(rotationProgress * Math.PI) * 0.2;
-
-    // Position: behind text, gentle float
-    const floatY = Math.sin(time * 0.5) * 0.1;
-    meshRef.current.position.set(0, floatY, -5 + offset * 2);
-
-    // Scale: grow slightly as user scrolls
-    const currentScale = BASE_SCALE + offset * 8;
-    meshRef.current.scale.set(currentScale, currentScale, currentScale);
-
-    // Opacity fade out (30% to 80% scroll)
-    const fadeStart = 0.3;
-    const fadeEnd = 0.8;
-    const fadeProgress = Math.max(0, Math.min(1, (offset - fadeStart) / (fadeEnd - fadeStart)));
-    const opacity = 1 - fadeProgress;
-
-    meshRef.current.traverse((child) => {
-      if (child instanceof THREE.Mesh && child.material) {
-        const material = child.material as THREE.MeshStandardMaterial;
-        material.transparent = true;
-        material.opacity = opacity;
-      }
-    });
-  });
-
-  return (
-    <group ref={meshRef} position={[0, 0, -5]}>
-      <primitive object={scene} />
-    </group>
-  );
-}
-
+// Scene with lighting and Model
 function Scene() {
   return (
     <>
@@ -67,7 +17,7 @@ function Scene() {
       <pointLight position={[-8, -5, -8]} intensity={0.5} color="#a855f7" />
       <pointLight position={[8, -5, 8]} intensity={0.4} color="#3b82f6" />
       <Environment preset="studio" environmentIntensity={1.2} />
-      <CameraModel />
+      <Model />
     </>
   );
 }
@@ -79,13 +29,14 @@ function LoadingFallback() {
 export default function Hero3D() {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Handle scroll progress
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const scrollHeight = containerRef.current.offsetHeight - window.innerHeight;
       const progress = Math.max(0, Math.min(1, -rect.top / scrollHeight));
-      scrollProgress = progress;
+      setScrollProgress(progress);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -121,25 +72,25 @@ export default function Hero3D() {
             className="mb-6 block font-mono text-[10px] uppercase tracking-[0.4em] text-[#666666]"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
           >
             Creative Studio
           </motion.span>
 
           <motion.h1
-            className="font-aclonica text-7xl font-bold tracking-[-0.04em] text-[#F2F2F2]/90 mix-blend-difference md:text-9xl lg:text-[12rem]"
+            className="text-7xl font-bold tracking-[-0.04em] text-[#F2F2F2]/90 mix-blend-difference md:text-9xl lg:text-[12rem]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
+            transition={{ duration: 1, delay: 0.7 }}
           >
             SOUL
           </motion.h1>
 
           <motion.h1
-            className="font-aclonica text-7xl font-bold tracking-[-0.04em] text-[#F2F2F2]/90 mix-blend-difference md:text-9xl lg:text-[12rem]"
+            className="text-7xl font-bold tracking-[-0.04em] text-[#F2F2F2]/90 mix-blend-difference md:text-9xl lg:text-[12rem]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.9 }}
+            transition={{ duration: 1, delay: 0.8 }}
           >
             STUDIOS
             <span className="text-purple-500">.</span>
@@ -149,7 +100,7 @@ export default function Hero3D() {
             className="mx-auto mt-8 max-w-sm text-sm leading-relaxed text-[#888888]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
+            transition={{ duration: 0.8, delay: 1.0 }}
           >
             High-impact content. Short-form mastery.
           </motion.p>
@@ -160,7 +111,7 @@ export default function Hero3D() {
           className="absolute bottom-16 left-1/2 -translate-x-1/2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.5 }}
-          transition={{ duration: 1, delay: 2 }}
+          transition={{ duration: 1, delay: 1.5 }}
         >
           <motion.div
             className="flex flex-col items-center gap-3"
@@ -195,5 +146,3 @@ export default function Hero3D() {
     </div>
   );
 }
-
-useGLTF.preload("/models/super_8_camera_canon_310xl.glb");

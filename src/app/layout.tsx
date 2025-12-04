@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Syne, JetBrains_Mono, Aclonica, Prompt } from "next/font/google";
+import { Syne, JetBrains_Mono, Aclonica, Prompt, Raleway, Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
-import Navigation from "@/components/Navigation";
+import Navbar from "@/components/Navbar";
 import Preloader from "@/components/Preloader";
 
 const syne = Syne({
@@ -28,6 +28,22 @@ const prompt = Prompt({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-prompt",
+  display: "swap",
+});
+
+// Brand font for "SOUL STUDIOS" wordmark
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["400", "700", "800"],
+  variable: "--font-raleway",
+  display: "swap",
+});
+
+// Body font for all other text
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -59,10 +75,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${syne.variable} ${jetbrainsMono.variable} ${aclonica.variable} ${prompt.variable} bg-soul-dark text-soul-light antialiased font-syne`}>
+      <body className={`${syne.variable} ${jetbrainsMono.variable} ${aclonica.variable} ${prompt.variable} ${raleway.variable} ${inter.variable} bg-soul-dark text-soul-light antialiased font-syne`}>
         <SmoothScroll>
           <Preloader />
-          <Navigation />
+          <Navbar />
           {children}
         </SmoothScroll>
       </body>

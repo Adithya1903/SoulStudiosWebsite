@@ -55,6 +55,8 @@ const config: Config = {
         mono: ["var(--font-mono)", "monospace"],
         aclonica: ["var(--font-aclonica)", "sans-serif"],
         prompt: ["var(--font-prompt)", "sans-serif"],
+        brand: ["var(--font-raleway)", "sans-serif"], // For "SOUL STUDIOS" wordmark
+        body: ["var(--font-inter)", "sans-serif"],    // For all other text
       },
       fontSize: {
         "display-xl": ["clamp(4rem, 15vw, 12rem)", { lineHeight: "0.9", letterSpacing: "-0.04em" }],
